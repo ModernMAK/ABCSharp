@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
-using ABCSharp.Tokens;
+using ABCSharp.PyabcPort.Tokens;
 
-namespace ABCSharp
+namespace ABCSharp.PyabcPort
 {
     public class TuneParser
     {

@@ -2,10 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
+using ABCSharp.FirstAttempt.Tokens;
 
-namespace ABCSharp.Tokens
+namespace ABCSharp.FirstAttempt
 {
-    public static class ABCLexer
+    public static class ManualLexer
     {
         public static IEnumerable<string> SplitLines(string str)
         {
@@ -14,7 +16,7 @@ namespace ABCSharp.Tokens
                     yield return reader.ReadLine();
         }
 
-        public static IEnumerable<string> ToString(this IEnumerable<ABCToken> tokens, bool includeIgnored = false)
+        public static IEnumerable<string> ToString(this IEnumerable<ManualToken> tokens, bool includeIgnored = false)
         {
             if (!includeIgnored)
                 tokens = tokens.Where(token => token.TokenCode != ABCTokenCode.Ignored);
@@ -22,7 +24,7 @@ namespace ABCSharp.Tokens
             return tokens.Select(token => token.ToString()).ToList();
         }
 
-        public static IEnumerable<ABCToken> Tokenize(IEnumerable<string> lines)
+        public static IEnumerable<ManualToken> Tokenize(IEnumerable<string> lines)
         {
             // var tokens = new List<AbcToken>();
             var lineIndex = 0;
@@ -34,7 +36,7 @@ namespace ABCSharp.Tokens
                     var partial = line.Substring(charIndex, line.Length - charIndex);
                     if (TryGetToken(partial, out var value, out var code))
                     {
-                        var token = new ABCToken(value, code, lineIndex, charIndex);
+                        var token = new ManualToken(value, code, lineIndex, charIndex);
                         charIndex = token.CharEndPos;
                         yield return token;
                     }
@@ -48,10 +50,11 @@ namespace ABCSharp.Tokens
                             var shiftedPartial = partial.Substring(ignoreIndex, partial.Length - ignoreIndex);
                             if (TryGetToken(shiftedPartial, out value, out code))
                             {
-                                var ignoreToken = new ABCToken(ignorePartial, ABCTokenCode.Ignored, lineIndex, charIndex);
+                                var ignoreToken = new ManualToken(ignorePartial, ABCTokenCode.Ignored, lineIndex,
+                                    charIndex);
                                 yield return ignoreToken;
 
-                                var token = new ABCToken(value, code, lineIndex, charIndex + ignoreIndex);
+                                var token = new ManualToken(value, code, lineIndex, charIndex + ignoreIndex);
                                 charIndex = token.CharEndPos;
                                 yield return token;
                                 done = true;
@@ -66,20 +69,20 @@ namespace ABCSharp.Tokens
                         //Whole partial should be ignored
                         if (!done)
                         {
-                            var ignoreToken = new ABCToken(partial, ABCTokenCode.Ignored, lineIndex, charIndex);
+                            var ignoreToken = new ManualToken(partial, ABCTokenCode.Ignored, lineIndex, charIndex);
                             yield return ignoreToken;
                             charIndex = line.Length;
                         }
                     }
                 }
 
-                var eolToken = new ABCToken("\\n", ABCTokenCode.EndOfLine, lineIndex, charIndex);
+                var eolToken = new ManualToken("\\n", ABCTokenCode.EndOfLine, lineIndex, charIndex);
                 yield return eolToken;
                 lineIndex++;
             }
         }
 
-        public static IEnumerable<ABCToken> Tokenize(string abc)
+        public static IEnumerable<ManualToken> Tokenize(string abc)
         {
             var lines = SplitLines(abc);
             return Tokenize(lines);
@@ -102,7 +105,8 @@ namespace ABCSharp.Tokens
             return false;
         }
 
-        private static bool TryGetSingle(string abc, out string value, ABCTokenCode tokenCode, out ABCTokenCode resultTokenCode,
+        private static bool TryGetSingle(string abc, out string value, ABCTokenCode tokenCode,
+            out ABCTokenCode resultTokenCode,
             Func<string, int, bool> func)
         {
             if (func(abc, 0))
@@ -118,7 +122,8 @@ namespace ABCSharp.Tokens
         }
 
 
-        private static bool TryGetLookahead(string abc, out string value, ABCTokenCode tokenCode, out ABCTokenCode resultTokenCode,
+        private static bool TryGetLookahead(string abc, out string value, ABCTokenCode tokenCode,
+            out ABCTokenCode resultTokenCode,
             Func<string, int, bool> lookahead)
         {
             if (!lookahead(abc, 0))

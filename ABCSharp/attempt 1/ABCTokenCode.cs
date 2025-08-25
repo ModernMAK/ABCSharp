@@ -1,4 +1,4 @@
-namespace ABCSharp.Tokens
+namespace ABCSharp.FirstAttempt.Tokens
 {
     //Raw codes, without syntax
     public enum ABCTokenCode

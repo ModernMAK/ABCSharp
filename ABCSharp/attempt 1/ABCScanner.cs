@@ -1,16 +1,14 @@
+using System;
 using System.Collections.Generic;
 using System.Text;
+using ABCSharp.FirstAttempt.Tokens;
 
-namespace ABCSharp.Tokens
+namespace ABCSharp.FirstAttempt
 {
-    public class TokenRegex
-    {
-        
-    }
     
     public static class ABCScanner
     {
-        public static bool TryParseWhitespace(IList<ABCToken> tokens, out ABCTokenGroup group)
+        public static bool TryParseWhitespace(IList<ManualToken> tokens, out ABCTokenGroup group)
         {
             if (tokens[0].TokenCode != ABCTokenCode.Whitespace)
             {
@@ -30,7 +28,7 @@ namespace ABCSharp.Tokens
             return true;
         }
 
-        public static bool TryParseVersionField(IList<ABCToken> tokens, out ABCTokenGroup group)
+        public static bool TryParseVersionField(IList<ManualToken> tokens, out ABCTokenGroup group)
         {
             //Allowed Grammar
             // PercentSign "abc" (Minus Digit+ (Period Digit+)* ) (Whitespace | EOL) Any*
@@ -51,9 +49,10 @@ namespace ABCSharp.Tokens
             {
                 if (tokens[MinusIndex].TokenCode != ABCTokenCode.Minus)
                 {
-                    var stripped = PopFront(tokens, MinusIndex);
-                    group = new ABCVersionField(stripped, null, null);
-                    return true;
+                    throw new NotImplementedException();
+                    // var stripped = PopFront(tokens, MinusIndex);
+                    // group = new ABCVersionField(stripped, null, null);
+                    // return true;
                 }
 
                 var majorStringBuilder = new StringBuilder();
@@ -81,23 +80,24 @@ namespace ABCSharp.Tokens
                     }
                 }
             }
+            throw new NotImplementedException();
         }
 
-        public static bool TryParseInformationField(IList<ABCToken> tokens, out ABCTokenGroup group)
+        public static bool TryParseInformationField(IList<ManualToken> tokens, out ABCTokenGroup group)
         {
             group = default;
             return false;
         }
 
-        public static IList<ABCToken> ReadLine(IEnumerable<ABCToken> tokenStream)
+        public static IList<ManualToken> ReadLine(IEnumerable<ManualToken> tokenStream)
         {
-            var buffer = new List<ABCToken>();
+            var buffer = new List<ManualToken>();
             ReadLine(tokenStream, buffer);
             return buffer;
         }
 
 
-        public static void ReadLine(IEnumerable<ABCToken> tokenStream, IList<ABCToken> buffer)
+        public static void ReadLine(IEnumerable<ManualToken> tokenStream, IList<ManualToken> buffer)
         {
             foreach (var token in tokenStream)
             {
@@ -107,9 +107,9 @@ namespace ABCSharp.Tokens
             }
         }
 
-        public static ABCToken[] PopFront(IList<ABCToken> tokens, int count = 0)
+        public static ManualToken[] PopFront(IList<ManualToken> tokens, int count = 0)
         {
-            var popped = new ABCToken[count];
+            var popped = new ManualToken[count];
             for (var i = 0; i < count; i++)
             {
                 popped[i] = tokens[0];
@@ -121,9 +121,9 @@ namespace ABCSharp.Tokens
 
         //Returns [Last-count,Last] instead of [Last,Last-count]
         //IoW it preserves order
-        public static ABCToken[] PopEnd(IList<ABCToken> tokens, int count = 0)
+        public static ManualToken[] PopEnd(IList<ManualToken> tokens, int count = 0)
         {
-            var popped = new ABCToken[count];
+            var popped = new ManualToken[count];
             for (var i = 0; i < count; i++)
             {
                 popped[i] = tokens[0];

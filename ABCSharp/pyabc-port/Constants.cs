@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace ABCSharp
+namespace ABCSharp.PyabcPort
 {
     public static class InfoFields
     {

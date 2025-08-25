@@ -1,4 +1,4 @@
-namespace ABCSharp
+namespace ABCSharp.PyabcPort
 {
     public struct TimeSignature
     {

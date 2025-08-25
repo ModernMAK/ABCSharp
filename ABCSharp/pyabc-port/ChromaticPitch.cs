@@ -1,4 +1,4 @@
-namespace ABCSharp
+namespace ABCSharp.PyabcPort
 {
     
     //todo credit https://github.com/campagnola/pyabc/blob/master/pyabc.py

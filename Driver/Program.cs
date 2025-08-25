@@ -1,9 +1,8 @@
 ﻿using System;
 using System.IO;
-using System.Net.Mime;
-using System.Runtime.InteropServices;
-using ABCSharp;
-using ABCSharp.Tokens;
+using ABCSharp.PyabcPort;
+using ABCSharp.FirstAttempt;
+using ABCSharp.SecondAttempt;
 
 namespace Driver
 {
@@ -11,10 +10,11 @@ namespace Driver
     {
         private const byte v1 = 1;
         private const byte v2 = 2;
+        private const byte v3 = 3;
 
         public static void Main(string[] args)
         {
-            var V = v2;
+            var V = v3;
             var wd = "";
             var song = "test.abc";
 
@@ -34,11 +34,20 @@ namespace Driver
                     else if (V == v2)
                     {
                         Console.Out.WriteLine("Lexing...");
-                        var tokens = ABCLexer.Tokenize(abc);
-                        var prints = tokens.ToString(includeIgnored:false);
+                        var tokens = ManualLexer.Tokenize(abc);
+                        var prints = tokens.ToString(false);
                         var print = string.Join("\n", prints);
                         Console.Out.WriteLine("Tokens...");
                         Console.Out.WriteLine(print);
+                        Console.Out.WriteLine();
+                    }
+                    else if (V == v3)
+                    {
+                        Console.Out.WriteLine("Lexing...");
+                        var lexer = RegexLexer.CreateDefault();
+                        var tokens = lexer.Tokenize(abc);
+                        Console.Out.WriteLine("Tokens...");
+                        RegexLexer.WriteLine(tokens, true, "\\n");
                         Console.Out.WriteLine();
                     }
 

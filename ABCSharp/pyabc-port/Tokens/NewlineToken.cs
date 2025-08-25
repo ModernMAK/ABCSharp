@@ -1,4 +1,4 @@
-namespace ABCSharp.Tokens
+namespace ABCSharp.PyabcPort.Tokens
 {
     public class NewlineToken : Token
     {

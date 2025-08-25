@@ -1,6 +1,6 @@
 using System;
 
-namespace ABCSharp
+namespace ABCSharp.PyabcPort
 {
     public struct Key
     {

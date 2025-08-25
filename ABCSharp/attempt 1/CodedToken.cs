@@ -1,4 +1,4 @@
-namespace ABCSharp.Tokens
+namespace ABCSharp.FirstAttempt.Tokens
 {
     public class CodedToken<TCode>
     {

@@ -1,11 +1,11 @@
 using System.Collections.Generic;
-using System.Linq;
 
-namespace ABCSharp.Tokens
+namespace ABCSharp.FirstAttempt.Tokens
 {
-    public class ABCToken : CodedToken<ABCTokenCode>
+    public class ManualToken : CodedToken<ABCTokenCode>
     {
-        public ABCToken(string text, ABCTokenCode tokenCode, int linePos, int charPos) : base(text, tokenCode, linePos,
+        public ManualToken(string text, ABCTokenCode tokenCode, int linePos, int charPos) : base(text, tokenCode,
+            linePos,
             charPos)
         {
         }
@@ -21,16 +21,16 @@ namespace ABCSharp.Tokens
         HeaderField, //[A-Za-z]:(.*)[some optional stuff prob] eol
     }
 
-    public class ABCTokenGroup : CodedTokenGroup<ABCGroupCode, ABCToken>
+    public class ABCTokenGroup : CodedTokenGroup<ABCGroupCode, ManualToken>
     {
-        public ABCTokenGroup(IReadOnlyList<ABCToken> tokens, ABCGroupCode code) : base(tokens, code)
+        public ABCTokenGroup(IReadOnlyList<ManualToken> tokens, ABCGroupCode code) : base(tokens, code)
         {
         }
     }
 
     public class ABCVersionField : ABCTokenGroup
     {
-        public ABCVersionField(IReadOnlyList<ABCToken> tokens, string[] version) : base(tokens,
+        public ABCVersionField(IReadOnlyList<ManualToken> tokens, string[] version) : base(tokens,
             ABCGroupCode.VersionField)
         {
             Version = version;

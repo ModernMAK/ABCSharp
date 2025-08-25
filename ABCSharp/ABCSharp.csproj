@@ -39,6 +39,17 @@
         <Reference Include="System.Xml" />
     </ItemGroup>
     <ItemGroup>
+        <Compile Include="attempt 1\ABCScanner.cs" />
+        <Compile Include="attempt 1\ABCTokenCode.cs" />
+        <Compile Include="attempt 1\CodedToken.cs" />
+        <Compile Include="attempt 1\CodedTokenGroup.cs" />
+        <Compile Include="attempt 1\ManualLexer.cs" />
+        <Compile Include="attempt 1\ManualToken.cs" />
+        <Compile Include="attempt 2\Lexer\TokenCode.cs" />
+        <Compile Include="attempt 2\Lexer\RegexLexer.cs" />
+        <Compile Include="attempt 2\Lexer\AbstractRegexLexer.cs" />
+        <Compile Include="attempt 2\Lexer\CodedToken.cs" />
+        <Compile Include="attempt 2\Parser.cs" />
         <Compile Include="pyabc-port\Tokens\DecorationNote.cs" />
         <Compile Include="pyabc-port\TuneHeader.cs" />
         <Compile Include="Properties\AssemblyInfo.cs" />
@@ -67,12 +78,9 @@
         <Compile Include="pyabc-port\Tokens\TupletToken.cs" />
         <Compile Include="pyabc-port\TuneLexer.cs" />
         <Compile Include="pyabc-port\TuneParser.cs" />
-        <Compile Include="src\ABCLexer.cs" />
-        <Compile Include="src\ABCScanner.cs" />
-        <Compile Include="src\ABCTokenCode.cs" />
-        <Compile Include="src\ABCToken.cs" />
-        <Compile Include="src\CodedToken.cs" />
-        <Compile Include="src\CodedTokenGroup.cs" />
+    </ItemGroup>
+    <ItemGroup>
+      <Folder Include="src" />
     </ItemGroup>
     <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
     <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

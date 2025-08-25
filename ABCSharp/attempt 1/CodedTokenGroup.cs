@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace ABCSharp.Tokens
+namespace ABCSharp.FirstAttempt.Tokens
 {
     public class CodedTokenGroup<TGroupCode, TToken>
     {

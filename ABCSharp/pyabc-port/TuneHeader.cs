@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace ABCSharp
+namespace ABCSharp.PyabcPort
 {
     public class TuneHeader : Dictionary<string, string>
     {
